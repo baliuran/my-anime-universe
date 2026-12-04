@@ -7,173 +7,78 @@
 <title>My Anime Universe</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#09090e;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px 16px;
- background:#11111b;
- border-bottom:1px solid #333;
-}
-.logo{
- font-size:25px;font-weight:900;
- color:#ffcc42;
- text-shadow:0 0 15px #ff3535;
-}
-.logo span{color:#ff4141}
-header p{color:#aaa;font-size:12px}
-nav{display:flex;gap:18px;overflow:auto;padding:15px}
-nav a{color:#ddd;text-decoration:none;white-space:nowrap}
-nav a:hover{color:#ffca42}
-.hero{
- margin:15px;padding:25px 18px;
- border-radius:15px;
- background:linear-gradient(120deg,#370b16,#171126,#8b5412);
- box-shadow:0 0 20px #ff303044;
-}
-.hero h1{font-size:28px}
+body{margin:0;background:#090912;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#11111d;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:bold;color:#ff3158}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:12px}
+.hero{padding:45px 22px;background:linear-gradient(90deg,#170b20,#351027,#11111d);min-height:230px}
+.hero h1{font-size:30px;margin:10px 0;color:#ff456b}
 .hero p{color:#ddd;line-height:1.5}
+.btn{display:inline-block;background:#ff3158;color:white;padding:11px 18px;border-radius:7px;text-decoration:none;margin-top:8px}
 .search{padding:15px}
-input{
- width:100%;padding:14px;
- border-radius:9px;border:1px solid #555;
- background:#171720;color:white;font-size:15px;
-}
-h2{padding:0 16px;font-size:19px}
-.categories{display:flex;gap:9px;padding:0 15px}
-.categories button{
- background:#20202c;color:white;
- border:1px solid #444;padding:9px 15px;
- border-radius:20px;
-}
-.categories button:focus{
- background:#a52b30;border-color:#ffbd40;
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px;padding:15px;
-}
-.card{
- background:#171720;border-radius:12px;
- overflow:hidden;border:1px solid #333;
- transition:.25s;
-}
-.card:hover{
- transform:translateY(-4px);
- box-shadow:0 0 15px #ff303088;
-}
-.poster{
- height:165px;display:flex;
- align-items:center;justify-content:center;
- font-size:35px;font-weight:bold;
- text-shadow:0 0 15px white;
-}
-.red{background:linear-gradient(140deg,#4d091b,#ed3636,#250b19)}
-.gold{background:linear-gradient(140deg,#51300a,#e9b52e,#261307)}
-.blue{background:linear-gradient(140deg,#091c52,#2675c9,#101020)}
-.purple{background:linear-gradient(140deg,#30104e,#a342bd,#160c28)}
-.info{padding:11px}
-.info h3{font-size:14px;margin:3px 0 8px}
-.info p{font-size:11px;color:#aaa}
-.tag{color:#ffc94b;font-size:11px}
-footer{
- text-align:center;padding:25px;
- color:#888;border-top:1px solid #333;
- font-size:12px;
-}
+.search input{width:100%;padding:13px;border:1px solid #444;border-radius:8px;background:#171725;color:white}
+section{padding:12px 15px 25px}
+h2{font-size:19px;border-left:4px solid #ff3158;padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:#171725;border-radius:9px;overflow:hidden}
+.poster{height:150px;background:linear-gradient(135deg,#38152e,#171d3b);display:flex;align-items:center;justify-content:center;color:#ffb4c4;font-weight:bold;text-align:center;padding:10px}
+.info{padding:10px}
+.info h3{font-size:14px;margin:3px 0 7px}
+.info p{font-size:11px;color:#aaa;margin:0}
+.tag{color:#ff6684;font-size:10px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">MY ANIME <span>UNIVERSE</span></div>
- <p>YOUR ANIME. YOUR UNIVERSE.</p>
+<div class="logo">MY ANIME UNIVERSE</div>
+<nav><a href="#new">New</a><a href="#episode">Episode</a><a href="#popular">Popular</a></nav>
 </header>
 
-<nav>
- <a href="#">Home</a>
- <a href="#anime">Anime</a>
- <a href="#ongoing">Ongoing</a>
- <a href="#completed">Completed</a>
-</nav>
-
-<section class="hero">
- <h1>Welcome to Your Universe!</h1>
- <p>Temukan dunia anime favoritmu.
- Jelajahi cerita, karakter, dan petualangan
- tanpa batas.</p>
-</section>
+<div class="hero">
+<p>WELCOME TO YOUR ANIME WORLD</p>
+<h1>My Anime Universe</h1>
+<p>Temukan dunia anime favoritmu dalam satu tempat.</p>
+<a class="btn" href="#new">Jelajahi Anime</a>
+</div>
 
 <div class="search">
- <input id="search" type="text"
- placeholder="Cari anime favoritmu..."
- oninput="cariAnime()">
+<input id="search" type="text" placeholder="Cari anime favorit..." oninput="cariAnime()">
 </div>
 
-<h2>Explore Anime</h2>
-<div class="categories">
- <button onclick="filterAnime('all')">Semua</button>
- <button onclick="filterAnime('action')">Action</button>
- <button onclick="filterAnime('adventure')">Adventure</button>
- <button onclick="filterAnime('fantasy')">Fantasy</button>
+<section id="new">
+<h2>New Anime</h2>
+<div class="grid">
+<div class="card"><div class="poster">NEW ANIME 01</div><div class="info"><h3>Anime Terbaru</h3><p>Series • 2026</p><span class="tag">NEW RELEASE</span></div></div>
+<div class="card"><div class="poster">NEW ANIME 02</div><div class="info"><h3>Petualangan Baru</h3><p>Action • Fantasy</p><span class="tag">NEW RELEASE</span></div></div>
 </div>
+</section>
 
-<h2 id="anime">Anime Pilihan</h2>
-<div class="grid" id="daftar">
- <div class="card" data-genre="action">
-  <div class="poster red">01</div>
-  <div class="info">
-   <h3>Anime Action</h3>
-   <span class="tag">ACTION</span>
-   <p>Petualangan penuh tantangan.</p>
-  </div>
- </div>
- <div class="card" data-genre="adventure">
-  <div class="poster gold">02</div>
-  <div class="info">
-   <h3>Anime Adventure</h3>
-   <span class="tag">ADVENTURE</span>
-   <p>Jelajahi dunia yang luas.</p>
-  </div>
- </div>
- <div class="card" data-genre="fantasy">
-  <div class="poster purple">03</div>
-  <div class="info">
-   <h3>Anime Fantasy</h3>
-   <span class="tag">FANTASY</span>
-   <p>Dunia penuh keajaiban.</p>
-  </div>
- </div>
- <div class="card" data-genre="action">
-  <div class="poster blue">04</div>
-  <div class="info">
-   <h3>Anime Hero</h3>
-   <span class="tag">ACTION</span>
-   <p>Kisah perjuangan seorang pahlawan.</p>
-  </div>
- </div>
+<section id="episode">
+<h2>Latest Episodes</h2>
+<div class="grid">
+<div class="card"><div class="poster">EPISODE 01</div><div class="info"><h3>Anime Episode Terbaru</h3><p>Episode 01 • Subtitle Indonesia</p></div></div>
+<div class="card"><div class="poster">EPISODE 02</div><div class="info"><h3>Anime Episode Pilihan</h3><p>Episode 02 • Subtitle Indonesia</p></div></div>
 </div>
+</section>
 
-<footer>
- MY ANIME UNIVERSE © 2026
- <p>Your Anime. Your Universe.</p>
-</footer>
+<section id="popular">
+<h2>Popular Anime</h2>
+<div class="grid">
+<div class="card"><div class="poster">POPULAR 01</div><div class="info"><h3>Anime Populer</h3><p>Action • Adventure</p></div></div>
+<div class="card"><div class="poster">POPULAR 02</div><div class="info"><h3>Anime Favorit</h3><p>Fantasy • Drama</p></div></div>
+</div>
+</section>
+
+<footer>© 2026 My Anime Universe</footer>
 
 <script>
 function cariAnime(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(q)
-  ?'block':'none';
- });
-}
-function filterAnime(genre){
- document.querySelectorAll('.card').forEach(card=>{
-  card.style.display=(genre==='all'||card.dataset.genre===genre)
-  ?'block':'none';
- });
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+});
 }
 </script>
 </body>
-  </html>
-  
+</html>
